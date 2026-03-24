@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #711F25;
+  --color-maroon-dark: #4A1418;
+  --color-cream: #F5F5DC;
+  --color-accent: #FF3E4D;
+  
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cream font-sans antialiased selection:bg-maroon selection:text-white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-tighter;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 62, 77, 0.5);
+  }
+  
+  .bg-fizz {
+    background-image: radial-gradient(circle at center, rgba(113, 31, 37, 0.2) 0%, transparent 70%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-maroon rounded-full hover:bg-accent transition-colors;
+}
